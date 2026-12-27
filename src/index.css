@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  /* Map old cyber names to Airbnb colors for perfect fallback compatibility */
+  --color-indigo-50: #FFF0F2;
+  --color-indigo-100: #FFE0E4;
+  --color-indigo-200: #FFB3BE;
+  --color-indigo-300: #FF8093;
+  --color-indigo-400: #FF4D6A;
+  --color-indigo-500: #FF385C;
+  --color-indigo-550: #FF385C;
+  --color-indigo-600: #e61e4d;
+  --color-indigo-650: #e61e4d;
+  --color-indigo-700: #bd1439;
+  --color-indigo-800: #940a27;
+  --color-indigo-900: #6e0017;
+  
+  --color-violet-50: #FFF0F2;
+  --color-violet-100: #FFE0E4;
+  --color-violet-200: #FFB3BE;
+  --color-violet-300: #FF8093;
+  --color-violet-400: #FF4D6A;
+  --color-violet-500: #FF385C;
+  --color-violet-600: #e61e4d;
+  --color-violet-650: #e61e4d;
+  --color-violet-700: #bd1439;
+  --color-violet-750: #bd1439;
+  --color-violet-800: #940a27;
+  --color-violet-900: #6e0017;
+
+  --color-neutral-150: #F7F7F7;
+  --color-neutral-250: #DDDDDD;
+  --color-neutral-350: #717171;
+  --color-neutral-450: #717171;
+  --color-neutral-550: #717171;
+  --color-neutral-750: #222222;
+  --color-neutral-850: #1C1C1C;
+  --color-neutral-900: #141414;
+  --color-neutral-950: #0A0A0A;
+
+  --radius-lg: 1.5rem;
+  --radius-md: 1rem;
+  --radius-sm: 0.5rem;
+  --radius-3xl: 1.5rem;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 8s ease-in-out infinite;
+  --animate-gradient: gradient-shift 8s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.4; }
+  }
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+:root {
+  --background: 0 0% 100%; /* #FFFFFF */
+  --foreground: 0 0% 13%; /* #222222 */
+
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 13%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 13%;
+
+  --primary: 349 100% 61%; /* #FF385C */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 358 100% 68%; /* #FF5A5F */
+  --secondary-foreground: 0 0% 100%;
+
+  --accent: 175 100% 33%; /* #00A699 */
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --muted: 0 0% 96.1%;
+  --muted-foreground: 0 0% 45.1%;
+
+  --border: 0 0% 87%; /* #DDDDDD */
+  --input: 0 0% 87%;
+  --ring: 349 100% 61%;
+
+  --radius: 1.5rem; /* rounded-3xl default */
+}
+
+.dark {
+  --background: 0 0% 8%; /* #141414 */
+  --foreground: 0 0% 95%; /* #F2F2F2 */
+
+  --card: 0 0% 12%; /* #1F1F1F */
+  --card-foreground: 0 0% 95%;
+
+  --popover: 0 0% 12%;
+  --popover-foreground: 0 0% 95%;
+
+  --primary: 349 100% 61%; /* #FF385C */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 358 100% 68%; /* #FF5A5F */
+  --secondary-foreground: 0 0% 100%;
+
+  --accent: 175 100% 33%; /* #00A699 */
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 62.8% 35%;
+  --destructive-foreground: 0 0% 98%;
+
+  --muted: 0 0% 14.9%;
+  --muted-foreground: 0 0% 63.9%;
+
+  --color-neutral-350: #a3a3a3;
+  --color-neutral-450: #b3b3b3;
+  --color-neutral-500: #a3a3a3;
+  --color-neutral-550: #d4d4d4;
+  --color-neutral-750: #f3f3f3;
+  --color-neutral-850: #f5f5f5;
+
+  --border: 0 0% 22%; /* #383838 */
+  --input: 0 0% 22%;
+  --ring: 349 100% 61%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition-property: color, background-color;
+  transition-duration: 300ms;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ============================================
+   AIRBNB GLASS & PANEL STYLES
+   ============================================ */
+
+.glass-panel {
+  transition: all 200ms ease;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid #DDDDDD;
+  box-shadow: 0 1px 12px rgba(0,0,0,0.03);
+}
+
+.dark .glass-panel {
+  background: rgba(20, 20, 20, 0.95);
+  border-bottom: 1px solid #383838;
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.15);
+}
+
+.glass-card {
+  transition: all 200ms ease;
+  background: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+}
+
+.dark .glass-card {
+  background: #1F1F1F;
+  border: 1px solid #383838;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.glass-card-hover {
+  transition: all 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  border-color: #C0C0C0;
+}
+
+.dark .glass-card-hover:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  border-color: #555555;
+}
+
+.glass-border {
+  border: 1px solid #DDDDDD;
+}
+
+.dark .glass-border {
+  border: 1px solid #383838;
+}
+
+/* ============================================
+   AIRBNB-STYLE HERO & CARD LAYOUTS
+   ============================================ */
+
+.hero-gradient-bg {
+  background-color: #FFFFFF;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 56, 92, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(0, 166, 153, 0.03) 0%, transparent 45%);
+}
+
+.dark .hero-gradient-bg {
+  background-color: #141414;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 56, 92, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 90% 85%, rgba(0, 166, 153, 0.06) 0%, transparent 50%);
+}
+
+/* ============================================
+   AIRBNB PINK-RED BUTTON
+   ============================================ */
+
+.btn-primary {
+  background-color: #FF385C;
+  background-image: linear-gradient(to right, #FF385C, #FF5A5F);
+  color: #FFFFFF;
+  transition: all 200ms ease;
+  box-shadow: 0 4px 12px rgba(255, 56, 92, 0.15);
+}
+
+.btn-primary:hover {
+  opacity: 0.95;
+  transform: scale(1.01);
+  box-shadow: 0 6px 16px rgba(255, 56, 92, 0.25);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   UTILITY LAYOUT PATTERNS
+   ============================================ */
+
+.bg-grid-pattern {
+  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-size: 30px 30px;
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+.dark .bg-dot-pattern {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* ============================================
+   SHIMMER SKELETON
+   ============================================ */
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(0, 0, 0, 0.03) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+.dark .shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255, 255, 255, 0.04) 50%, transparent 75%);
+  background-size: 200% 100%;
+}
+
+.hover-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.dark .hover-lift:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Custom scrollbar override */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DDDDDD;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #383838;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C0C0C0;
+}
